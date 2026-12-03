@@ -1,0 +1,785 @@
+
+/* =========================================
+   1. GLOBAL STYLE
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    color: #252525;
+    background: #f5f6f8;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+/* =========================================
+   2. MAIN LAYOUT
+========================================= */
+
+.app-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 40px 48px;
+    background: #f5f6f8;
+}
+
+/* =========================================
+   3. SIDEBAR
+========================================= */
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    width: 255px;
+    min-width: 255px;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 20px 14px;
+    color: #ffffff;
+    background: #171717;
+}
+
+/* Logo bosOnline */
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    max-width: 190px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Sidebar menu */
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+.menu-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+    color: #bdbdbd;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+}
+
+.menu-link span {
+    font-size: 19px;
+}
+
+.menu-link:hover {
+    color: #ffffff;
+    background: #292929;
+}
+
+.menu-link.active {
+    color: #ffffff;
+    background: #f28c28;
+    box-shadow: 0 4px 10px rgba(242, 140, 40, 0.18);
+}
+
+/* =========================================
+   4. RATING PAGE
+========================================= */
+
+.rating-page {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.rating-page-header {
+    margin-bottom: 28px;
+}
+
+.rating-page-header h1 {
+    margin-bottom: 8px;
+    color: #222222;
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+}
+
+.rating-page-header p {
+    color: #858585;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   5. SEARCH ROUTE
+========================================= */
+
+.rating-search {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    padding: 25px;
+    margin-bottom: 34px;
+    background: #ffffff;
+    border: 1px solid #ebebeb;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.025);
+}
+
+.search-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-field label {
+    display: block;
+    margin-bottom: 9px;
+    color: #383838;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.search-field input {
+    width: 100%;
+    height: 47px;
+    padding: 0 15px;
+    color: #333333;
+    font-size: 13px;
+    background: #fafafa;
+    border: 1px solid #e1e1e1;
+    border-radius: 9px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-field input::placeholder {
+    color: #aaaaaa;
+}
+
+.search-field input:hover {
+    border-color: #c9c9c9;
+}
+
+.search-field input:focus {
+    background: #ffffff;
+    border-color: #f28c28;
+    box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.10);
+}
+
+.route-separator {
+    padding-bottom: 15px;
+    color: #f28c28;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Search button */
+
+.search-button {
+    height: 47px;
+    min-width: 90px;
+    padding: 0 25px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    background: #f28c28;
+    border: none;
+    border-radius: 9px;
+    box-shadow: 0 4px 9px rgba(242, 140, 40, 0.18);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.search-button:hover {
+    background: #df7818;
+    box-shadow: 0 5px 13px rgba(242, 140, 40, 0.25);
+    transform: translateY(-2px);
+}
+
+.search-button:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   6. RATING FILTER
+========================================= */
+
+.rating-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.rating-filter h2 {
+    margin-bottom: 6px;
+    color: #252525;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.rating-filter p {
+    color: #929292;
+    font-size: 13px;
+}
+
+.filter-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-control label {
+    color: #777777;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.filter-control select {
+    min-width: 155px;
+    height: 42px;
+    padding: 0 13px;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 600;
+    background: #ffffff;
+    border: 1px solid #e2e2e2;
+    border-radius: 9px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.filter-control select:focus {
+    border-color: #f28c28;
+    box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.08);
+}
+
+/* =========================================
+   7. COURIER LIST
+========================================= */
+
+.courier-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Courier card */
+
+.courier-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 135px;
+    padding: 25px 28px;
+    background: #ffffff;
+    border: 1px solid #eaeaea;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.025);
+    transition: all 0.25s ease;
+}
+
+.courier-card:hover {
+    border-color: #f2b16f;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+    transform: translateY(-3px);
+}
+
+/* Courier information */
+
+.courier-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.courier-information h3 {
+    margin-bottom: 17px;
+    color: #242424;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.courier-route {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.route-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.route-label {
+    color: #a0a0a0;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.route-location {
+    color: #515151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.route-arrow {
+    padding-top: 12px;
+    color: #f28c28;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+/* =========================================
+   8. COURIER RATING STARS
+========================================= */
+
+.courier-rating {
+    min-width: 155px;
+    padding-left: 20px;
+    text-align: right;
+}
+
+.rating-stars {
+    display: flex;
+    justify-content: flex-end;
+    gap: 3px;
+    margin-bottom: 8px;
+    font-size: 29px;
+    line-height: 1;
+}
+
+/* Each star */
+
+.rating-star {
+    position: relative;
+    display: inline-block;
+    color: #e0e0e0;
+    font-weight: 900;
+    line-height: 1;
+}
+
+/* Partial and full star fill */
+
+.rating-star::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--fill);
+    height: 100%;
+    overflow: hidden;
+    color: #ff9d00;
+    font-weight: 900;
+    content: "★";
+    white-space: nowrap;
+}
+
+/* Numeric rating */
+
+.rating-number {
+    color: #252525;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+.rating-number span {
+    color: #aaaaaa;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* =========================================
+   9. EMPTY RESULT
+========================================= */
+
+.empty-result {
+    padding: 55px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #dddddd;
+    border-radius: 14px;
+}
+
+.empty-result h3 {
+    margin-bottom: 8px;
+    color: #333333;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.empty-result p {
+    color: #888888;
+    font-size: 13px;
+}
+
+/* =========================================
+   10. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 215px;
+        min-width: 215px;
+    }
+
+    .main-content {
+        padding: 30px 24px;
+    }
+
+    .rating-search {
+        flex-wrap: wrap;
+    }
+
+    .courier-card {
+        padding: 22px;
+    }
+}
+
+/* =========================================
+   11. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        height: auto;
+        padding: 16px;
+    }
+
+    .brand {
+        max-width: 210px;
+        margin-bottom: 15px;
+    }
+
+    .brand-logo {
+        max-width: 180px;
+    }
+
+    .sidebar-menu {
+        margin-top: 5px;
+    }
+
+    .main-content {
+        min-height: auto;
+        padding: 25px 16px;
+    }
+
+    .rating-search {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .route-separator {
+        padding: 0;
+        text-align: center;
+    }
+
+    .search-button {
+        width: 100%;
+    }
+
+    .rating-filter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filter-control {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .courier-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .courier-rating {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-width: 0;
+        padding: 15px 0 0;
+        text-align: left;
+        border-top: 1px solid #eeeeee;
+    }
+
+    .rating-stars {
+        margin-bottom: 0;
+        font-size: 27px;
+    }
+}
+
+/* =========================================
+   12. SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+    .rating-page-header h1 {
+        font-size: 24px;
+    }
+
+    .courier-route {
+        gap: 12px;
+    }
+
+    .route-location {
+        font-size: 12px;
+    }
+
+    .route-arrow {
+        font-size: 17px;
+    }
+
+    .rating-stars {
+        font-size: 23px;
+        gap: 2px;
+    }
+
+    .rating-number {
+        font-size: 17px;
+    }
+}
+
+/* =========================================
+   13. AUTOCOMPLETE WILAYAH
+========================================= */
+
+.autocomplete-field {
+    position: relative;
+}
+
+/* Dropdown saran */
+
+.suggestion-list {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+
+    display: none;
+    max-height: 280px;
+    overflow-y: auto;
+
+    padding: 6px;
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Tampilkan dropdown ketika aktif */
+
+.suggestion-list.show {
+    display: block;
+}
+
+/* Setiap pilihan wilayah */
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 11px 12px;
+
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: background 0.18s ease;
+}
+
+.suggestion-item:hover,
+.suggestion-item.active {
+    background: #fff4e9;
+}
+
+/* Ikon lokasi */
+
+.suggestion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+
+    color: #f28c28;
+    background: #fff0df;
+    border-radius: 9px;
+
+    font-size: 16px;
+}
+
+/* Informasi wilayah */
+
+.suggestion-information {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.suggestion-name {
+    color: #333333;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.suggestion-detail {
+    color: #999999;
+    font-size: 11px;
+}
+
+/* Pesan jika tidak ditemukan */
+
+.suggestion-empty {
+    padding: 15px 12px;
+    color: #888888;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Petunjuk pencarian */
+
+.suggestion-hint {
+    padding: 9px 12px;
+    color: #999999;
+    font-size: 11px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+/* Scrollbar dropdown */
+
+.suggestion-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.suggestion-list::-webkit-scrollbar-thumb {
+    background: #dddddd;
+    border-radius: 10px;
+}
+
+.suggestion-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Tampilan awal sebelum pencarian */
+.initial-search {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    color: #64748b;
+}
+
+.initial-search-icon {
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff3e8;
+    color: #f58b22;
+    margin-bottom: 18px;
+}
+
+.initial-search h3 {
+    color: #252525;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.initial-search p {
+    font-size: 13px;
+    max-width: 420px;
+    line-height: 1.6;
+    color: #7b8491;
+}
+.search-message {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff7ed;
+    color: #c56b12;
+    font-size: 13px;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-message.show {
+    display: flex;
+}
+
+.search-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
